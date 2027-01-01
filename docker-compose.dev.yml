@@ -1,0 +1,12 @@
+services:
+  ergoscribo:
+    build: .
+    container_name: ergoscribo
+    ports:
+      - "1313:1313"
+    environment:
+      - TZ=Pacific/Auckland
+      - ERGOSCRIBO_DATA=/data
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

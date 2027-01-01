@@ -1,0 +1,12 @@
+services:
+  ergoscribo:
+    image: ghcr.io/rodra13/ergoscribo:latest
+    container_name: ergoscribo
+    ports:
+      - "1313:1313"
+    environment:
+      - TZ=${TZ:-America/New_York}
+      - ERGOSCRIBO_DATA=/data
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
