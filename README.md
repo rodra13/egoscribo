@@ -2,7 +2,7 @@
   <img src="frontend/logo.png" alt="ErgoScribo logo" width="180">
   <h1>ErgoScribo</h1>
   <p>A self-hosted, open-source editor for writing lyrics and poetry, with real-time syllable and rhyme analysis in <strong>Spanish and English</strong>.</p>
-  <img src="Screenshotv0.1.1.png" alt="ErgoScribo screenshot" width="100%">
+  <img src="docs/Screenshotv0.2.0.png" alt="ErgoScribo screenshot" width="100%">
 <br><br>
 </div>
 
@@ -13,6 +13,8 @@ ErgoScribo came from a personal need: I write rap, and I couldn't find an online
 - **Live analysis**: syllable count per line and colour-coded highlighting of consonant and assonant rhymes.
 - **Rhyme suggestions**: consonant rhymes from the built-in dictionaries for the word under the cursor (Spanish and English).
 - **Literary devices**: automatic detection (alliteration, anaphora, epiphora, anadiplosis, simile, hyperbole, antithesis, onomatopoeia, personification, rhetorical question) with a side panel; click a device to jump to its line.
+- **Internal rhymes (multis)**: multisyllabic rhymes inside the line are detected per stanza and highlighted with a dotted underline.
+- **Rhyme scheme**: A/B/C letters shown on the right of each stanza, coloured to match the line-ending rhymes.
 - **BPM and bars**: tap tempo, time signature selector (4/8/16), a click metronome and a visual bar timeline synced to the instrumental.
 - **Instrumental player**: local playback (play/pause, rewind 30 s, repeat, seek bar) with a SoundCloud-style half waveform.
 - **Notebook**: organise lyrics in folders and subfolders as Markdown files — create, open, rename, drag-and-drop to move, import `.md` and export the whole tree as a `.zip`.
@@ -20,6 +22,7 @@ ErgoScribo came from a personal need: I write rap, and I couldn't find an online
 - **Grammar suggestions**: clickable spelling and accent suggestions in Spanish and English.
 - **Export**: Markdown, PDF, TXT and DOCX (no external libraries).
 - **Interface**: Spanish and English (UK), with independent analysis engines per language, and a light/dark theme toggle.
+- **Accounts & 2FA**: register and log in with per-user notebooks, a guest mode, and optional TOTP two-factor authentication.
 - **Docker**: image `ghcr.io/rodra13/ergoscribo:latest`, port `1313`.
 
 ## Install (Docker, prebuilt image)

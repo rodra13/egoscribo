@@ -127,19 +127,53 @@ def analizar_editor(texto):
             if _solo_letras(w) in STOPWORDS:
                 continue
             palabras_linea[i].append((m.start(), m.end(), w))
-    grupos = [{} for _ in range(n)]
-    todas = []
+
+    estrofas, actual = [], []
     for i in range(n):
-        for (s, e, w) in palabras_linea[i]:
-            todas.append((i, s, e, w, clave_consonante(w)))
-    cnt = Counter(cl for (_, _, _, _, cl) in todas)
-    gmap, gid = {}, 0
-    for cl in cnt:
-        if cnt[cl] >= 2:
-            gmap[cl] = gid
-            gid += 1
-    for (i, s, e, w, cl) in todas:
-        grupos[i][s] = gmap.get(cl, -1)
+        if tipos[i] == "verso":
+            actual.append(i)
+        else:
+            if actual:
+                estrofas.append(actual)
+                actual = []
+    if actual:
+        estrofas.append(actual)
+
+    grupos_fin = [{} for _ in range(n)]
+    grupos_int = [{} for _ in range(n)]
+
+    for ids in estrofas:
+        finales = []
+        for i in ids:
+            if palabras_linea[i]:
+                s, e, w = palabras_linea[i][-1]
+                finales.append((i, s, w))
+        cnt = Counter(clave_consonante(w) for (_, _, w) in finales)
+        gmap, gid = {}, 0
+        for cl in cnt:
+            if cnt[cl] >= 2:
+                gmap[cl] = gid
+                gid += 1
+        for (i, s, w) in finales:
+            grupos_fin[i][s] = gmap.get(clave_consonante(w), -1)
+
+        internas = []
+        for i in ids:
+            pals = palabras_linea[i]
+            if not pals:
+                continue
+            for (s, e, w) in pals[:-1]:
+                if contar_silabas_palabra(_solo_letras(w)) >= 2 and len(clave_consonante(w)) >= 3:
+                    internas.append((i, s, w))
+        cnt2 = Counter(clave_consonante(w) for (_, _, w) in internas)
+        gmap2, gid2 = {}, 0
+        for cl in cnt2:
+            if cnt2[cl] >= 2:
+                gmap2[cl] = gid2
+                gid2 += 1
+        for (i, s, w) in internas:
+            grupos_int[i][s] = gmap2.get(clave_consonante(w), -1)
+
     res = []
     for i in range(n):
         if tipos[i] != "verso":
@@ -148,7 +182,8 @@ def analizar_editor(texto):
         pals = []
         for (s, e, w) in palabras_linea[i]:
             pals.append({"inicio": s, "fin": e, "texto": w, "inicio_tonica": s + indice_vocal_tonica(w),
-                         "grupo": grupos[i].get(s, -1),
+                         "grupo": grupos_fin[i].get(s, -1),
+                         "grupo_interno": grupos_int[i].get(s, -1),
                          "clave_cons": clave_consonante(w),
                          "clave_as": clave_asonante(w)})
         res.append({"es_header": False, "silabas": contar_silabas_verso(lineas[i]), "palabras": pals})

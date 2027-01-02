@@ -110,6 +110,7 @@
             <div id="gutter" class="gutter"></div>
             <div id="backdrop" class="backdrop"></div>
             <textarea id="editor" wrap="off" spellcheck="false" autocomplete="off"></textarea>
+            <div id="esquema" class="esquema"></div>
             <div id="contador" class="contador"></div>
           </div>
           <aside class="side no-print">
@@ -181,6 +182,8 @@
           <p id="perfil-usuario"></p>
           <p id="perfil-email" class="perfil-dato"></p>
           <p id="perfil-creado" class="perfil-dato"></p>
+          <p id="perfil-2fa" class="perfil-dato"></p>
+          <button id="btn-2fa-toggle" type="button"></button>
           <button id="btn-abrir-password" type="button"></button>
           <button id="btn-logout" type="button"></button>
           <button id="btn-eliminar" type="button"></button>
@@ -218,6 +221,76 @@
         <button id="btn-eliminar-submit" type="submit"></button>
         <p id="eliminar-error" class="perfil-error"></p>
       </form>
+    </div>
+  </div>
+
+  <div id="login-gate" class="login-gate" hidden>
+    <div class="login-card">
+      <div class="gate-top">
+        <select id="gate-lang">
+          <option value="en">🇬🇧 English</option>
+          <option value="es">🇪🇸 Español</option>
+        </select>
+      </div>
+      <img src="icono.png" alt="ErgoScribo logo" class="login-logo">
+      <h1 class="login-titulo">ErgoScribo</h1>
+      <div id="gate-login">
+        <form id="form-gate-login" class="perfil-form">
+          <input id="gate-login-usuario" type="text" autocomplete="username">
+          <input id="gate-login-password" type="password" autocomplete="current-password">
+          <input id="gate-login-codigo" type="text" inputmode="numeric" autocomplete="one-time-code" hidden>
+          <button id="btn-gate-login-submit" type="submit"></button>
+          <p id="gate-login-error" class="perfil-error"></p>
+        </form>
+        <button id="btn-gate-registro" type="button" class="gate-link"></button>
+      </div>
+      <div id="gate-registro" hidden>
+        <form id="form-gate-registro" class="perfil-form">
+          <input id="gate-reg-username" type="text" autocomplete="username">
+          <input id="gate-reg-email" type="email" autocomplete="email">
+          <input id="gate-reg-password" type="password" autocomplete="new-password">
+          <button id="btn-gate-reg-submit" type="submit"></button>
+          <p id="gate-reg-error" class="perfil-error"></p>
+        </form>
+        <button id="btn-gate-login-volver" type="button" class="gate-link"></button>
+      </div>
+      <button id="btn-gate-invitado" type="button" class="gate-invitado"></button>
+    </div>
+  </div>
+
+  <div id="invitado-modal" class="modal-overlay" hidden>
+    <div class="modal invitado-box">
+      <div class="modal-head">
+        <h2 id="invitado-title"></h2>
+        <button id="btn-invitado-cerrar" class="btn-round" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="invitado-body">
+        <p id="invitado-aviso" class="invitado-aviso"></p>
+        <button id="btn-invitado-aceptar" type="button" class="invitado-aceptar"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="totp-modal" class="modal-overlay" hidden>
+    <div class="modal totp-box">
+      <div class="modal-head">
+        <h2 id="totp-title"></h2>
+        <button id="btn-2fa-cerrar" class="btn-round" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="totp-body">
+        <div id="totp-activar">
+          <p id="totp-secreto" class="totp-secreto"></p>
+          <input id="totp-codigo" type="text" inputmode="numeric" autocomplete="one-time-code">
+          <button id="btn-2fa-confirmar" type="button"></button>
+          <p id="totp-error" class="perfil-error"></p>
+          <p id="totp-ok" class="perfil-ok"></p>
+        </div>
+        <div id="totp-desactivar" hidden>
+          <input id="totp-password" type="password" autocomplete="current-password">
+          <button id="btn-2fa-desactivar" type="button"></button>
+          <p id="totp-des-error" class="perfil-error"></p>
+        </div>
+      </div>
     </div>
   </div>
 

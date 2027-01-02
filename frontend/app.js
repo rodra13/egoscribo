@@ -2,7 +2,7 @@ const I18N = {
   es: {
     subtitle: 'Escribe rap. Análisis de sílabas y rimas en tiempo real.',
     placeholder: 'Escribe tu letra aquí…\n\nUsa [Estrofa], [Estribillo] o [Puente] para marcar secciones.',
-    hint: 'Las terminaciones subrayadas riman entre sí dentro de la misma estrofa. Los números de la izquierda son las sílabas de cada verso.',
+    hint: 'Las terminaciones subrayadas riman entre sí dentro de la misma estrofa; el subrayado punteado marca rimas internas (multis). Los números de la izquierda son las sílabas de cada verso. La letra de la derecha marca el esquema de rima (A/B/C).',
     footer: '© 2026 ErgoScribo · Licencia MIT · Hecho con ❤ entre 🇪🇸 y 🇳🇿 por ',
     lang: 'Idioma', syllables: 'sílabas', exportLabel: 'Exportar:', notice: '',
     title: 'Título', save: 'Guardar', open: 'Abrir', del: 'Borrar', new: 'Nuevo',
@@ -19,7 +19,7 @@ const I18N = {
     nuevaNota: '📄 Nueva nota', importar: 'Importar', cerrar: 'Cerrar',
     noNotas: 'Sin notas todavía', nombreCarpeta: 'Nombre de la carpeta',
     nombreNota: 'Nombre de la nota', borrarNota: 'Borrar nota', borrarCarpeta: 'Borrar carpeta',
-    tildes: 'Sugerencias gramaticales', sinTildes: 'Sin sugerencias', aplicarTilde: 'Aplicar sugerencia', exportarZip: '⬇️ Exportar .zip', renombrar: 'Renombrar', nuevaVersion: 'disponible', temaClaro: 'Cambiar a modo claro', temaOscuro: 'Cambiar a modo oscuro', guardado: 'Guardado', sinGuardar: 'Sin guardar', ajustes: 'Ajustes', exportarMenu: 'Exportar', proximamente: 'Ajustes: próximamente', cancion: 'Canción:', instrumental: 'Instrumental:', ningunaInstrumental: 'ninguna cargada', perfil: 'Perfil', perfilProximamente: 'Perfil: próximamente', perfilTitle: 'Cuenta', iniciarSesion: 'Iniciar sesión', registrarse: 'Registrarse', entrar: 'Entrar', crearCuenta: 'Crear cuenta', cerrarSesion: 'Cerrar sesión', conectadoComo: 'Conectado como', usuarioOEmail: 'Usuario o email', contrasena: 'Contraseña', emailOpcional: 'Email', usuario: 'Usuario', errorCredenciales: 'Usuario o contraseña incorrectos', guardarEmail: 'Guardar email', guardarPassword: 'Cambiar contraseña', passwordActual: 'Contraseña actual', passwordNueva: 'Nueva contraseña', emailGuardado: 'Email actualizado ✓', passwordGuardada: 'Contraseña actualizada ✓', passwordRepetir: 'Repetir nueva contraseña', cuentaCreada: 'Cuenta creada el', passwordsNoCoinciden: 'Las contraseñas no coinciden', eliminarCuenta: 'Eliminar cuenta', eliminarAviso: 'Esta acción es permanente y borrará tu cuenta y todas tus notas.', eliminarConfirmar: 'Eliminar definitivamente', eliminarPassword: 'Contraseña para confirmar', verso: 'verso', versos: 'versos', estrofa: 'estrofa', estrofas: 'estrofas',
+    tildes: 'Sugerencias gramaticales', sinTildes: 'Sin sugerencias', aplicarTilde: 'Aplicar sugerencia', exportarZip: '⬇️ Exportar .zip', renombrar: 'Renombrar', nuevaVersion: 'disponible', temaClaro: 'Cambiar a modo claro', temaOscuro: 'Cambiar a modo oscuro', guardado: 'Guardado', sinGuardar: 'Sin guardar', ajustes: 'Ajustes', exportarMenu: 'Exportar', proximamente: 'Ajustes: próximamente', cancion: 'Canción:', instrumental: 'Instrumental:', ningunaInstrumental: 'ninguna cargada', perfil: 'Perfil', perfilProximamente: 'Perfil: próximamente', perfilTitle: 'Cuenta', iniciarSesion: 'Iniciar sesión', registrarse: 'Registrarse', entrar: 'Entrar', crearCuenta: 'Crear cuenta', cerrarSesion: 'Cerrar sesión', conectadoComo: 'Conectado como', usuarioOEmail: 'Usuario o email', contrasena: 'Contraseña', emailOpcional: 'Email', usuario: 'Usuario', errorCredenciales: 'Usuario o contraseña incorrectos', guardarEmail: 'Guardar email', guardarPassword: 'Cambiar contraseña', passwordActual: 'Contraseña actual', passwordNueva: 'Nueva contraseña', emailGuardado: 'Email actualizado ✓', passwordGuardada: 'Contraseña actualizada ✓', passwordRepetir: 'Repetir nueva contraseña', cuentaCreada: 'Cuenta creada el', passwordsNoCoinciden: 'Las contraseñas no coinciden', eliminarCuenta: 'Eliminar cuenta', eliminarAviso: 'Esta acción es permanente y borrará tu cuenta y todas tus notas.', eliminarConfirmar: 'Eliminar definitivamente', eliminarPassword: 'Contraseña para confirmar', invitado: 'Acceder como invitado', registrate: '¿No tienes cuenta? Regístrate', tienesCuenta: '¿Ya tienes cuenta? Inicia sesión', invitadoTitulo: 'Acceso como invitado', invitadoAviso: 'Esta es una sesión de invitado: el contenido se borrará al cerrar la pestaña. No olvides guardar tu progreso.', invitadoAceptar: 'Entiendo el riesgo', activar2fa: 'Activar 2FA', desactivar2fa: 'Desactivar 2FA', totpTitulo: 'Autenticación en dos pasos', totpSecreto: 'Añade este secreto a tu app de autenticación:', totpCodigo: 'Código de 6 dígitos', totpConfirmar: 'Confirmar', totpActivo: '2FA activo', totpInactivo: '2FA desactivado', totpVerificar: 'Verificar código', totpPassword: 'Contraseña para desactivar', totpConfigurado: 'Doble factor de autenticación configurado correctamente ✓', verso: 'verso', versos: 'versos', estrofa: 'estrofa', estrofas: 'estrofas',
     beats4: '4 tiempos', beats8: '8 tiempos', beats16: '16 tiempos',
     beatsTitle: 'Tiempos por compás', bpmTitle: 'BPM de la instrumental',
     tapTitle: 'TAP al ritmo para calcular el BPM', barInfoTitle: 'Compás actual'
@@ -27,7 +27,7 @@ const I18N = {
   en: {
     subtitle: 'Write rap lyrics. Real-time syllable and rhyme analysis.',
     placeholder: 'Write your lyrics here…\n\nUse [Verse], [Chorus] or [Bridge] to mark sections.',
-    hint: 'Underlined endings rhyme with each other within the same stanza. The numbers on the left are the syllable count of each line.',
+    hint: 'Underlined endings rhyme within the same stanza; the dotted underline marks internal rhymes (multis). The numbers on the left are the syllable count of each line. The letter on the right marks the rhyme scheme (A/B/C).',
     footer: '© 2026 ErgoScribo · MIT License · Made with ❤ between 🇪🇸 and 🇳🇿 by ',
     lang: 'Language', syllables: 'syllables', exportLabel: 'Export:',
     notice: '',
@@ -45,13 +45,14 @@ const I18N = {
     nuevaNota: '📄 New note', importar: 'Import', cerrar: 'Close',
     noNotas: 'No notes yet', nombreCarpeta: 'Folder name',
     nombreNota: 'Note name', borrarNota: 'Delete note', borrarCarpeta: 'Delete folder',
-    tildes: 'Grammar suggestions', sinTildes: 'No suggestions', aplicarTilde: 'Apply suggestion', exportarZip: '⬇️ Export .zip', renombrar: 'Rename', nuevaVersion: 'available', temaClaro: 'Switch to light mode', temaOscuro: 'Switch to dark mode', guardado: 'Saved', sinGuardar: 'Unsaved', ajustes: 'Settings', exportarMenu: 'Export', proximamente: 'Settings: coming soon', cancion: 'Song:', instrumental: 'Instrumental:', ningunaInstrumental: 'none loaded', perfil: 'Profile', perfilProximamente: 'Profile: coming soon', perfilTitle: 'Account', iniciarSesion: 'Sign in', registrarse: 'Sign up', entrar: 'Sign in', crearCuenta: 'Create account', cerrarSesion: 'Sign out', conectadoComo: 'Signed in as', usuarioOEmail: 'Username or email', contrasena: 'Password', emailOpcional: 'Email', usuario: 'Username', errorCredenciales: 'Wrong username or password', guardarEmail: 'Save email', guardarPassword: 'Change password', passwordActual: 'Current password', passwordNueva: 'New password', emailGuardado: 'Email updated ✓', passwordGuardada: 'Password updated ✓', passwordRepetir: 'Repeat new password', cuentaCreada: 'Account created on', passwordsNoCoinciden: 'Passwords do not match', eliminarCuenta: 'Delete account', eliminarAviso: 'This is permanent and will delete your account and all your notes.', eliminarConfirmar: 'Delete permanently', eliminarPassword: 'Password to confirm', verso: 'verse', versos: 'verses', estrofa: 'stanza', estrofas: 'stanzas',
+    tildes: 'Grammar suggestions', sinTildes: 'No suggestions', aplicarTilde: 'Apply suggestion', exportarZip: '⬇️ Export .zip', renombrar: 'Rename', nuevaVersion: 'available', temaClaro: 'Switch to light mode', temaOscuro: 'Switch to dark mode', guardado: 'Saved', sinGuardar: 'Unsaved', ajustes: 'Settings', exportarMenu: 'Export', proximamente: 'Settings: coming soon', cancion: 'Song:', instrumental: 'Instrumental:', ningunaInstrumental: 'none loaded', perfil: 'Profile', perfilProximamente: 'Profile: coming soon', perfilTitle: 'Account', iniciarSesion: 'Sign in', registrarse: 'Sign up', entrar: 'Sign in', crearCuenta: 'Create account', cerrarSesion: 'Sign out', conectadoComo: 'Signed in as', usuarioOEmail: 'Username or email', contrasena: 'Password', emailOpcional: 'Email', usuario: 'Username', errorCredenciales: 'Wrong username or password', guardarEmail: 'Save email', guardarPassword: 'Change password', passwordActual: 'Current password', passwordNueva: 'New password', emailGuardado: 'Email updated ✓', passwordGuardada: 'Password updated ✓', passwordRepetir: 'Repeat new password', cuentaCreada: 'Account created on', passwordsNoCoinciden: 'Passwords do not match', eliminarCuenta: 'Delete account', eliminarAviso: 'This is permanent and will delete your account and all your notes.', eliminarConfirmar: 'Delete permanently', eliminarPassword: 'Password to confirm', invitado: 'Continue as guest', registrate: 'No account? Sign up', tienesCuenta: 'Already have an account? Sign in', invitadoTitulo: 'Guest access', invitadoAviso: 'This is a guest session: your content will be deleted when you close the tab. Remember to save your progress.', invitadoAceptar: 'I understand the risk', activar2fa: 'Enable 2FA', desactivar2fa: 'Disable 2FA', totpTitulo: 'Two-factor authentication', totpSecreto: 'Add this secret to your authenticator app:', totpCodigo: '6-digit code', totpConfirmar: 'Confirm', totpActivo: '2FA enabled', totpInactivo: '2FA disabled', totpVerificar: 'Verify code', totpPassword: 'Password to disable', totpConfigurado: 'Two-factor authentication enabled successfully ✓', verso: 'verse', versos: 'verses', estrofa: 'stanza', estrofas: 'stanzas',
     beats4: '4 beats', beats8: '8 beats', beats16: '16 beats',
     beatsTitle: 'Beats per bar', bpmTitle: 'Instrumental BPM',
     tapTitle: 'Tap along to calculate the BPM', barInfoTitle: 'Current bar'
   }
 };
 const PALETA = ['#f28b82','#81c995','#8ab4f8','#fdd663','#d7aefb','#78d9ec','#ffb3c6','#a8e6a3','#f4b183','#c6a7ff'];
+const PALETA_MULTIS = ['#40c4ff','#ffd740','#ff6e40','#b388ff','#69f0ae','#ff4081','#18ffff','#eeff41'];
 const els = {
   lang: document.getElementById('lang'), langLabel: document.getElementById('lang-label'),
   btnClaro: document.getElementById('btn-claro'), btnOscuro: document.getElementById('btn-oscuro'),
@@ -60,7 +61,7 @@ const els = {
   guardado: document.getElementById('guardado'), seccionActual: document.getElementById('seccion-actual'),
   subtitle: document.getElementById('subtitle'), version: document.getElementById('version'), notice: document.getElementById('notice'),
   exportLabel: document.getElementById('export-label'), editor: document.getElementById('editor'),
-  gutter: document.getElementById('gutter'), backdrop: document.getElementById('backdrop'),
+  gutter: document.getElementById('gutter'), backdrop: document.getElementById('backdrop'), esquema: document.getElementById('esquema'),
   hint: document.getElementById('hint'), footer: document.getElementById('footer'),
   titulo: document.getElementById('titulo'),
   estado: document.getElementById('estado'), btnSave: document.getElementById('btn-guardar'),
@@ -99,9 +100,22 @@ const els = {
   perfilEmail: document.getElementById('perfil-email'), perfilCreado: document.getElementById('perfil-creado'), btnAbrirPassword: document.getElementById('btn-abrir-password'),
   passwordModal: document.getElementById('password-modal'), passwordTitle: document.getElementById('password-title'), btnPasswordCerrar: document.getElementById('btn-password-cerrar'),
   formPassword: document.getElementById('form-password'), passwordActual: document.getElementById('password-actual'), passwordNueva: document.getElementById('password-nueva'), passwordRepetir: document.getElementById('password-repetir'), btnPasswordSubmit: document.getElementById('btn-password-submit'), passwordOk: document.getElementById('password-ok'), passwordError: document.getElementById('password-error'),
-  btnEliminar: document.getElementById('btn-eliminar'), eliminarModal: document.getElementById('eliminar-modal'), eliminarTitle: document.getElementById('eliminar-title'), btnEliminarCerrar: document.getElementById('btn-eliminar-cerrar'), formEliminar: document.getElementById('form-eliminar'), eliminarPassword: document.getElementById('eliminar-password'), btnEliminarSubmit: document.getElementById('btn-eliminar-submit'), eliminarError: document.getElementById('eliminar-error'), eliminarAviso: document.getElementById('eliminar-aviso')
+  btnEliminar: document.getElementById('btn-eliminar'), eliminarModal: document.getElementById('eliminar-modal'), eliminarTitle: document.getElementById('eliminar-title'), btnEliminarCerrar: document.getElementById('btn-eliminar-cerrar'), formEliminar: document.getElementById('form-eliminar'), eliminarPassword: document.getElementById('eliminar-password'), btnEliminarSubmit: document.getElementById('btn-eliminar-submit'), eliminarError: document.getElementById('eliminar-error'), eliminarAviso: document.getElementById('eliminar-aviso'),
+  loginGate: document.getElementById('login-gate'),
+  gateLogin: document.getElementById('gate-login'), gateRegistro: document.getElementById('gate-registro'),
+  formGateLogin: document.getElementById('form-gate-login'), gateLoginUsuario: document.getElementById('gate-login-usuario'), gateLoginPassword: document.getElementById('gate-login-password'), gateLoginError: document.getElementById('gate-login-error'),
+  formGateRegistro: document.getElementById('form-gate-registro'), gateRegUsername: document.getElementById('gate-reg-username'), gateRegEmail: document.getElementById('gate-reg-email'), gateRegPassword: document.getElementById('gate-reg-password'), gateRegError: document.getElementById('gate-reg-error'),
+  btnGateInvitado: document.getElementById('btn-gate-invitado'), btnGateRegistro: document.getElementById('btn-gate-registro'), btnGateLoginVolver: document.getElementById('btn-gate-login-volver'),
+  gateLang: document.getElementById('gate-lang'),
+  invitadoModal: document.getElementById('invitado-modal'), invitadoTitle: document.getElementById('invitado-title'), invitadoAviso: document.getElementById('invitado-aviso'), btnInvitadoAceptar: document.getElementById('btn-invitado-aceptar'), btnInvitadoCerrar: document.getElementById('btn-invitado-cerrar'),
+  gateLoginCodigo: document.getElementById('gate-login-codigo'),
+  perfil2fa: document.getElementById('perfil-2fa'), btn2faToggle: document.getElementById('btn-2fa-toggle'),
+  totpModal: document.getElementById('totp-modal'), totpTitle: document.getElementById('totp-title'), btn2faCerrar: document.getElementById('btn-2fa-cerrar'),
+  totpActivar: document.getElementById('totp-activar'), totpDesactivar: document.getElementById('totp-desactivar'),
+  totpSecreto: document.getElementById('totp-secreto'), totpCodigo: document.getElementById('totp-codigo'), btn2faConfirmar: document.getElementById('btn-2fa-confirmar'), totpError: document.getElementById('totp-error'), totpOk: document.getElementById('totp-ok'),
+  totpPassword: document.getElementById('totp-password'), btn2faDesactivar: document.getElementById('btn-2fa-desactivar'), totpDesError: document.getElementById('totp-des-error')
 };
-let currentLang = localStorage.getItem('ergoscribo.lang') || 'es';
+let currentLang = localStorage.getItem('ergoscribo.lang') || 'en';
 let timer = null; let analisisActual = null; let audioUrl = null; let tapTimes = [];
 let cajas = { beats: null, windowStart: null, cells: [], labels: [] };
 let notaActual = null;
@@ -111,6 +125,7 @@ let ultimoContenido = '';
 let waveformData = null;
 let nombreInstrumental = '';
 let token = localStorage.getItem('ergoscribo.token') || '';
+let loginEspera2fa = false;
 let usuarioActual = null;
 const MAX_AUDIO = 20 * 1024 * 1024;
 function t(key) { return I18N[currentLang][key]; }
@@ -143,7 +158,7 @@ function applyLang() {
   els.tildesTitle.textContent = t('tildes');
   els.btnExportar.textContent = t('exportarZip');
   els.btnAjustes.textContent = t('ajustes');
-  els.btnPerfil.textContent = t('perfil');
+  els.btnPerfil.textContent = t('perfilTitle');
   els.perfilTitle.textContent = t('perfilTitle');
   els.tabLogin.textContent = t('iniciarSesion');
   els.tabRegistro.textContent = t('registrarse');
@@ -166,6 +181,26 @@ function applyLang() {
   els.eliminarAviso.textContent = t('eliminarAviso');
   document.getElementById('btn-eliminar-submit').textContent = t('eliminarConfirmar');
   els.eliminarPassword.placeholder = t('eliminarPassword');
+  els.gateLoginUsuario.placeholder = t('usuarioOEmail');
+  els.gateLoginPassword.placeholder = t('contrasena');
+  els.gateLoginCodigo.placeholder = t('totpCodigo');
+  document.getElementById('btn-gate-login-submit').textContent = t('entrar');
+  els.gateRegUsername.placeholder = t('usuario');
+  els.gateRegEmail.placeholder = t('emailOpcional');
+  els.gateRegPassword.placeholder = t('contrasena');
+  document.getElementById('btn-gate-reg-submit').textContent = t('crearCuenta');
+  document.getElementById('btn-gate-invitado').textContent = t('invitado');
+  document.getElementById('btn-gate-registro').textContent = t('registrate');
+  document.getElementById('btn-gate-login-volver').textContent = t('tienesCuenta');
+  els.gateLang.value = currentLang;
+  els.invitadoTitle.textContent = t('invitadoTitulo');
+  els.invitadoAviso.textContent = t('invitadoAviso');
+  document.getElementById('btn-invitado-aceptar').textContent = t('invitadoAceptar');
+  els.totpTitle.textContent = t('totpTitulo');
+  document.getElementById('btn-2fa-confirmar').textContent = t('totpConfirmar');
+  document.getElementById('btn-2fa-desactivar').textContent = t('desactivar2fa');
+  els.totpCodigo.placeholder = t('totpCodigo');
+  els.totpPassword.placeholder = t('totpPassword');
   actualizarEstadoPerfil();
   els.exportarMenuLabel.textContent = t('exportarMenu');
   els.tituloLabel.textContent = t('cancion');
@@ -191,6 +226,7 @@ function actualizarBotonPlay() {
   els.btnPlay.setAttribute('aria-label', playing ? t('pause') : t('play'));
 }
 els.lang.addEventListener('change', () => { currentLang = els.lang.value; localStorage.setItem('ergoscribo.lang', currentLang); applyLang(); analyze(); });
+els.gateLang.addEventListener('change', () => { currentLang = els.gateLang.value; localStorage.setItem('ergoscribo.lang', currentLang); applyLang(); analyze(); });
 function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function hexToRgba(hex, a) { const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16); return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')'; }
 function analyze() {
@@ -202,8 +238,27 @@ function render(data) {
   analisisActual = data;
   const textLines = els.editor.value.split('\n'); const lines = data.lineas || [];
   const gparts = [];
-  for (let i = 0; i < lines.length; i++) { const s = lines[i].silabas; if (s == null) gparts.push('<div class="gline"></div>'); else gparts.push('<div class="gline" title="' + s + ' ' + t('syllables') + '">' + s + '</div>'); }
+  const sparts = [];
+  for (let i = 0; i < lines.length; i++) {
+    const info = lines[i];
+    const s = info.silabas;
+    if (s == null) { gparts.push('<div class="gline"></div>'); sparts.push('<div class="rline"></div>'); continue; }
+    gparts.push('<div class="gline" title="' + s + ' ' + t('syllables') + '">' + s + '</div>');
+    const pals = info.palabras || [];
+    if (pals.length) {
+      const ult = pals[pals.length - 1];
+      if (ult.grupo >= 0) {
+        const ch = String.fromCharCode(65 + ult.grupo);
+        sparts.push('<div class="rline" style="color:' + PALETA[ult.grupo % PALETA.length] + '">' + ch + '</div>');
+      } else {
+        sparts.push('<div class="rline"></div>');
+      }
+    } else {
+      sparts.push('<div class="rline"></div>');
+    }
+  }
   els.gutter.innerHTML = gparts.join('');
+  if (els.esquema) els.esquema.innerHTML = sparts.join('');
   const bparts = [];
   for (let i = 0; i < lines.length; i++) {
     if (i > 0) bparts.push('\n');
@@ -213,7 +268,8 @@ function render(data) {
     for (const w of info.palabras) {
       bparts.push(escapeHtml(line.slice(pos, w.inicio))); bparts.push(escapeHtml(line.slice(w.inicio, w.inicio_tonica)));
       const tail = escapeHtml(line.slice(w.inicio_tonica, w.fin));
-      if (w.grupo >= 0) { const color = PALETA[w.grupo % PALETA.length]; bparts.push('<span class="rhyme" style="background:' + hexToRgba(color, 0.22) + ';text-decoration-color:' + color + '">' + tail + '</span>'); }
+      if (w.grupo_interno >= 0) { const color = PALETA_MULTIS[w.grupo_interno % PALETA_MULTIS.length]; bparts.push('<span class="rhyme-interno" style="background:' + hexToRgba(color, 0.22) + ';border-bottom-color:' + color + '">' + tail + '</span>'); }
+      else if (w.grupo >= 0) { const color = PALETA[w.grupo % PALETA.length]; bparts.push('<span class="rhyme" style="background:' + hexToRgba(color, 0.22) + ';text-decoration-color:' + color + '">' + tail + '</span>'); }
       else { bparts.push(tail); }
       pos = w.fin;
     }
@@ -293,7 +349,7 @@ function grupoRima(label, words) {
   return g;
 }
 function lineaActual() { const pos = els.editor.selectionStart; return els.editor.value.slice(0, pos).split('\n').length - 1; }
-function syncScroll() { els.backdrop.scrollTop = els.editor.scrollTop; els.backdrop.scrollLeft = els.editor.scrollLeft; els.gutter.scrollTop = els.editor.scrollTop; }
+function syncScroll() { els.backdrop.scrollTop = els.editor.scrollTop; els.backdrop.scrollLeft = els.editor.scrollLeft; els.gutter.scrollTop = els.editor.scrollTop; if (els.esquema) els.esquema.scrollTop = els.editor.scrollTop; }
 function cargarArbol() {
   fetch('/api/tree', { headers: authHeaders() }).then(r => r.json()).then(data => renderArbol(data.tree || [])).catch(() => {});
 }
@@ -377,6 +433,7 @@ function abrirNota(path) {
     .then(data => { els.editor.value = data.content || ''; els.titulo.value = data.name || ''; notaActual = data.path; ultimoContenido = data.content || ''; marcarGuardado(true); analyze(); actualizarContador(); cerrarNotas(); }).catch(() => {});
 }
 function guardar() {
+  if (!token) return;
   let path = notaActual;
   if (!path) { const name = els.titulo.value.trim() || t('untitled'); path = name.endsWith('.md') ? name : name + '.md'; }
   fetch('/api/notes', { method: 'POST', headers: { ...authHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ path: path, content: els.editor.value }) })
@@ -512,7 +569,7 @@ els.btnTap.addEventListener('click', tapTempo);
 els.editor.addEventListener('scroll', () => { requestAnimationFrame(syncScroll); });
 els.editor.addEventListener('click', () => { actualizarRimas(); actualizarSeccion(); });
 els.editor.addEventListener('keyup', () => { actualizarRimas(); actualizarSeccion(); });
-els.editor.addEventListener('input', () => { actualizarContador(); marcarGuardado(false); clearTimeout(timer); timer = setTimeout(() => { localStorage.setItem('ergoscribo.draft', els.editor.value); analyze(); autoguardar(); }, 300); });
+els.editor.addEventListener('input', () => { actualizarContador(); marcarGuardado(false); clearTimeout(timer); timer = setTimeout(() => { if (token) localStorage.setItem('ergoscribo.draft', els.editor.value); analyze(); autoguardar(); }, 300); });
 els.btnSave.addEventListener('click', guardar); els.btnNotas.addEventListener('click', abrirNotas); els.btnNew.addEventListener('click', nuevo);
 els.btnNotasCerrar.addEventListener('click', cerrarNotas);
 els.btnCarpeta.addEventListener('click', crearCarpeta);
@@ -712,6 +769,7 @@ function marcarGuardado(ok) {
   els.guardado.classList.toggle('ok', ok);
 }
 function autoguardar() {
+  if (!token) return;
   if (notaActual && els.editor.value === ultimoContenido) return;
   let path = notaActual;
   if (!path) {
@@ -748,10 +806,34 @@ els.btnAjustes.addEventListener('click', () => {
   els.notice.textContent = t('proximamente');
   setTimeout(() => { els.notice.textContent = ''; }, 2000);
 });
+function limpiarEditor() {
+  els.editor.value = '';
+  els.titulo.value = '';
+  notaActual = null;
+  ultimoContenido = '';
+  localStorage.removeItem('ergoscribo.draft');
+  actualizarContador();
+  analyze();
+}
+function aplicarIdioma(lang) {
+  if (lang && I18N[lang]) {
+    currentLang = lang;
+    localStorage.setItem('ergoscribo.lang', currentLang);
+    applyLang();
+  }
+}
 function actualizarEstadoPerfil() {
-  els.btnPerfil.textContent = usuarioActual ? usuarioActual.username : t('perfil');
+  els.btnPerfil.textContent = t('perfilTitle');
   els.btnNotas.style.display = usuarioActual ? '' : 'none';
   els.btnImportarMenu.style.display = usuarioActual ? '' : 'none';
+  els.btnSave.style.display = usuarioActual ? '' : 'none';
+  els.guardado.style.display = usuarioActual ? '' : 'none';
+}
+function formatoFecha(v) {
+  if (!v) return '';
+  const s = String(v).trim();
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? (m[3] + '/' + m[2] + '/' + m[1]) : s;
 }
 function abrirPerfil() {
   if (usuarioActual) {
@@ -759,13 +841,12 @@ function abrirPerfil() {
     els.perfilConectado.hidden = false;
     els.perfilUsuario.textContent = t('conectadoComo') + ' ' + usuarioActual.username;
     els.perfilEmail.textContent = usuarioActual.email || '';
-    els.perfilCreado.textContent = usuarioActual.created_at ? (t('cuentaCreada') + ' ' + String(usuarioActual.created_at).slice(0, 10)) : '';
+    els.perfilCreado.textContent = usuarioActual.created_at ? (t('cuentaCreada') + ' ' + formatoFecha(usuarioActual.created_at)) : '';
+    mostrar2fa();
+    els.perfilModal.hidden = false;
   } else {
-    els.perfilAuth.hidden = false;
-    els.perfilConectado.hidden = true;
-    mostrarTab('login');
+    abrirGate();
   }
-  els.perfilModal.hidden = false;
 }
 function cerrarPerfil() { els.perfilModal.hidden = true; }
 function mostrarTab(tab) {
@@ -781,6 +862,7 @@ function guardarSesion(d) {
   localStorage.setItem('ergoscribo.token', token);
   if (usuarioActual) localStorage.setItem('ergoscribo.usuario', JSON.stringify(usuarioActual));
   else localStorage.removeItem('ergoscribo.usuario');
+  aplicarIdioma(usuarioActual ? usuarioActual.lang : null);
   actualizarEstadoPerfil();
   if (token) cargarSesion();
 }
@@ -807,16 +889,18 @@ function cerrarSesion() {
   localStorage.removeItem('ergoscribo.usuario');
   actualizarEstadoPerfil();
   cerrarPerfil();
+  limpiarEditor();
+  abrirGate();
 }
 function cargarSesion() {
   const t = localStorage.getItem('ergoscribo.token');
-  if (!t) { actualizarEstadoPerfil(); return; }
+  if (!t) { actualizarEstadoPerfil(); abrirGate(); return; }
   fetch('/api/auth/me', { headers: { 'Authorization': 'Bearer ' + t } })
     .then(r => r.json()).then(d => {
-      if (d.user) { token = t; usuarioActual = d.user; }
-      else { token = ''; usuarioActual = null; localStorage.removeItem('ergoscribo.token'); localStorage.removeItem('ergoscribo.usuario'); }
+      if (d.user) { token = t; usuarioActual = d.user; aplicarIdioma(d.user.lang); cerrarGate(); }
+      else { token = ''; usuarioActual = null; localStorage.removeItem('ergoscribo.token'); localStorage.removeItem('ergoscribo.usuario'); abrirGate(); }
       actualizarEstadoPerfil();
-    }).catch(() => {});
+    }).catch(() => { abrirGate(); });
 }
 els.btnPerfil.addEventListener('click', () => { cerrarMenu(); abrirPerfil(); });
 els.btnPerfilCerrar.addEventListener('click', cerrarPerfil);
@@ -872,7 +956,119 @@ function hacerEliminarCuenta(e) {
 els.btnEliminar.addEventListener('click', () => { cerrarPerfil(); abrirEliminar(); });
 els.btnEliminarCerrar.addEventListener('click', cerrarEliminar);
 els.formEliminar.addEventListener('submit', hacerEliminarCuenta);
+function abrirGate() {
+  mostrarGateLogin();
+  els.loginGate.hidden = false;
+}
+function cerrarGate() { els.loginGate.hidden = true; }
+function accederInvitado() {
+  cerrarGate();
+  els.invitadoModal.hidden = false;
+}
+function cerrarInvitado() { els.invitadoModal.hidden = true; }
+function aceptarInvitado() {
+  cerrarInvitado();
+  limpiarEditor();
+}
+function mostrarGateLogin() {
+  els.gateLogin.hidden = false;
+  els.gateRegistro.hidden = true;
+  els.gateLoginError.textContent = '';
+  loginEspera2fa = false;
+  els.gateLoginCodigo.hidden = true;
+  els.gateLoginCodigo.value = '';
+  document.getElementById('btn-gate-login-submit').textContent = t('entrar');
+}
+function mostrarGateRegistro() {
+  els.gateLogin.hidden = true;
+  els.gateRegistro.hidden = false;
+  els.gateRegError.textContent = '';
+}
+function hacerGateLogin(e) {
+  e.preventDefault();
+  els.gateLoginError.textContent = '';
+  const body = { usuario: els.gateLoginUsuario.value, password: els.gateLoginPassword.value };
+  if (loginEspera2fa) body.codigo = els.gateLoginCodigo.value;
+  fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.json().then(d => ({ ok: r.ok, d })))
+    .then(({ ok, d }) => {
+      if (ok && d.requiere_2fa) {
+        loginEspera2fa = true;
+        els.gateLoginCodigo.hidden = false;
+        document.getElementById('btn-gate-login-submit').textContent = t('totpVerificar');
+        return;
+      }
+      if (!ok) { els.gateLoginError.textContent = t('errorCredenciales'); return; }
+      loginEspera2fa = false;
+      els.gateLoginCodigo.hidden = true;
+      els.gateLoginCodigo.value = '';
+      document.getElementById('btn-gate-login-submit').textContent = t('entrar');
+      guardarSesion(d); cerrarGate();
+    })
+    .catch(() => { els.gateLoginError.textContent = t('errorCredenciales'); });
+}
+function hacerGateRegistro(e) {
+  e.preventDefault();
+  els.gateRegError.textContent = '';
+  fetch('/api/auth/register', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: els.gateRegUsername.value, email: els.gateRegEmail.value, password: els.gateRegPassword.value, lang: currentLang }) })
+    .then(r => r.json().then(d => ({ ok: r.ok, d })))
+    .then(({ ok, d }) => { if (!ok) { els.gateRegError.textContent = d.detail || t('errorCredenciales'); return; } guardarSesion(d); cerrarGate(); })
+    .catch(() => { els.gateRegError.textContent = t('errorCredenciales'); });
+}
+els.formGateLogin.addEventListener('submit', hacerGateLogin);
+els.formGateRegistro.addEventListener('submit', hacerGateRegistro);
+els.btnGateInvitado.addEventListener('click', accederInvitado);
+els.btnInvitadoAceptar.addEventListener('click', aceptarInvitado);
+els.btnInvitadoCerrar.addEventListener('click', cerrarInvitado);
+els.btnGateRegistro.addEventListener('click', mostrarGateRegistro);
+els.btnGateLoginVolver.addEventListener('click', mostrarGateLogin);
+function mostrar2fa() {
+  if (usuarioActual) {
+    els.perfil2fa.textContent = usuarioActual.dos_fa ? t('totpActivo') : t('totpInactivo');
+    els.btn2faToggle.textContent = usuarioActual.dos_fa ? t('desactivar2fa') : t('activar2fa');
+  }
+}
+function abrir2fa() {
+  els.totpModal.hidden = false;
+  if (usuarioActual && usuarioActual.dos_fa) {
+    els.totpActivar.hidden = true;
+    els.totpDesactivar.hidden = false;
+    els.totpPassword.value = '';
+    els.totpDesError.textContent = '';
+  } else {
+    els.totpActivar.hidden = false;
+    els.totpDesactivar.hidden = true;
+    activar2fa();
+  }
+}
+function cerrar2fa() { els.totpModal.hidden = true; }
+function activar2fa() {
+  els.totpError.textContent = '';
+  els.totpOk.textContent = '';
+  els.totpSecreto.textContent = '';
+  els.totpCodigo.value = '';
+  fetch('/api/auth/2fa/generar', { method: 'POST', headers: authHeaders() })
+    .then(r => r.json()).then(d => { if (d.secret) els.totpSecreto.textContent = t('totpSecreto') + ' ' + d.secret; }).catch(() => {});
+}
+function confirmar2fa() {
+  els.totpError.textContent = '';
+  fetch('/api/auth/2fa/confirmar', { method: 'POST', headers: { ...authHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: els.totpCodigo.value }) })
+    .then(r => r.json().then(d => ({ ok: r.ok, d })))
+    .then(({ ok, d }) => { if (!ok) { els.totpError.textContent = d.detail || 'Error'; return; } if (usuarioActual) usuarioActual.dos_fa = true; mostrar2fa(); els.totpOk.textContent = t('totpConfigurado'); })
+    .catch(() => {});
+}
+function desactivar2fa() {
+  els.totpDesError.textContent = '';
+  fetch('/api/auth/2fa/desactivar', { method: 'POST', headers: { ...authHeaders(), 'Content-Type': 'application/json' }, body: JSON.stringify({ password: els.totpPassword.value }) })
+    .then(r => r.json().then(d => ({ ok: r.ok, d })))
+    .then(({ ok, d }) => { if (!ok) { els.totpDesError.textContent = d.detail || 'Error'; return; } if (usuarioActual) usuarioActual.dos_fa = false; cerrar2fa(); mostrar2fa(); })
+    .catch(() => {});
+}
+els.btn2faToggle.addEventListener('click', () => { cerrarPerfil(); abrir2fa(); });
+els.btn2faCerrar.addEventListener('click', cerrar2fa);
+els.btn2faConfirmar.addEventListener('click', confirmar2fa);
+els.btn2faDesactivar.addEventListener('click', desactivar2fa);
 (function init() {
-  const draft = localStorage.getItem('ergoscribo.draft'); if (draft) els.editor.value = draft;
+  const draft = localStorage.getItem('ergoscribo.draft'); if (draft && token) els.editor.value = draft; else localStorage.removeItem('ergoscribo.draft');
   aplicarTema(); applyLang(); cargarSesion(); analyze(); updateCajas(); cargarVersion(); actualizarSeccion(); actualizarContador(); marcarGuardado(false); renderWaveform();
 })();

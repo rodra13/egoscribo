@@ -49,10 +49,14 @@ main { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .editor-wrap { position: relative; flex: 1; min-height: 440px; background: var(--bg2); border: 1px solid var(--borde); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,.25); }
 .gutter { position: absolute; top: 0; left: 0; bottom: 28px; width: 52px; overflow: hidden; background: rgba(0,0,0,.18); border-right: 1px solid var(--borde); padding: 18px 0; text-align: right; }
 .gline { height: 26px; padding-right: 12px; color: var(--faint); font: 12px/26px var(--mono); user-select: none; }
-.backdrop { position: absolute; top: 0; left: 52px; right: 0; bottom: 28px; overflow: hidden; padding: 18px 20px; font: 15px/26px var(--mono); color: transparent; white-space: pre; pointer-events: none; }
+.esquema { position: absolute; top: 0; right: 0; bottom: 28px; width: 28px; overflow: hidden; border-left: 1px solid var(--borde); padding: 18px 0; text-align: center; user-select: none; pointer-events: none; }
+.esquema .rline { height: 26px; font: 11px/26px var(--mono); font-weight: 700; }
+.backdrop { position: absolute; top: 0; left: 52px; right: 28px; bottom: 28px; overflow: hidden; padding: 18px 20px; font: 15px/26px var(--mono); color: transparent; white-space: pre; pointer-events: none; }
 .backdrop .rhyme { color: transparent; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-textarea#editor { position: absolute; top: 0; left: 52px; right: 0; bottom: 28px; padding: 18px 20px; border: 0; margin: 0; resize: none; outline: none; background: transparent; color: var(--texto); -webkit-text-fill-color: var(--texto); caret-color: var(--acento); font: 15px/26px var(--mono); white-space: pre; overflow: auto; }
+.backdrop .rhyme-interno { color: transparent; border-bottom: 2px dotted; }
+textarea#editor { position: absolute; top: 0; left: 52px; right: 28px; bottom: 28px; padding: 18px 20px; border: 0; margin: 0; resize: none; outline: none; background: transparent; color: var(--texto); -webkit-text-fill-color: var(--texto); caret-color: var(--acento); font: 15px/26px var(--mono); white-space: pre; overflow: auto; }
 textarea#editor::placeholder { color: var(--faint); -webkit-text-fill-color: var(--faint); }
+input::placeholder { color: var(--faint); opacity: 1; }
 textarea#editor::selection { background: rgba(224,164,88,.3); }
 textarea#editor::-webkit-scrollbar { width: 10px; height: 10px; }
 textarea#editor::-webkit-scrollbar-thumb { background: #3a414b; border-radius: 5px; }
@@ -269,6 +273,8 @@ footer a:hover { text-decoration: underline; }
 
 #btn-abrir-password { background: var(--acento); color: #14171c; border: 0; border-radius: 8px; padding: 9px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
 #btn-abrir-password:hover { opacity: .92; }
+#btn-2fa-toggle { background: var(--acento); color: #14171c; border: 0; border-radius: 8px; padding: 9px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+#btn-2fa-toggle:hover { opacity: .92; }
 #btn-eliminar { background: none; color: #e57373; border: 1px solid #e57373; border-radius: 8px; padding: 8px 12px; font: inherit; font-size: .85rem; cursor: pointer; }
 #btn-eliminar:hover { background: rgba(229,115,115,.12); }
 #btn-eliminar-submit { background: #e57373; color: #14171c; border: 0; border-radius: 8px; padding: 9px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
@@ -276,3 +282,25 @@ footer a:hover { text-decoration: underline; }
 .eliminar-box { width: min(400px, 92vw); }
 
 .password-box .perfil-form, .eliminar-box .perfil-form { padding: 14px 16px 18px; }
+
+.login-gate { position: fixed; inset: 0; background: rgba(10,12,16,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; z-index: 120; padding: 24px; }
+.login-gate[hidden] { display: none; }
+.login-card { width: min(420px, 100%); max-height: 90vh; overflow-y: auto; background: var(--panel); border: 1px solid var(--borde); border-radius: 18px; box-shadow: 0 24px 70px rgba(0,0,0,.5); padding: 30px 28px; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+.login-logo { height: 56px; width: auto; }
+.login-titulo { margin: 0; font-family: "Pliego", "Playfair Display", Georgia, serif; font-size: 1.7rem; color: var(--texto); }
+.login-card .perfil-form { width: 100%; }
+.gate-link { background: none; border: 0; color: var(--acento); font: inherit; font-size: .85rem; cursor: pointer; text-decoration: underline; }
+.gate-invitado { width: 100%; background: var(--bg2); color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; padding: 10px; font: inherit; font-size: .9rem; cursor: pointer; }
+.gate-invitado:hover { border-color: var(--acento); color: var(--acento); }
+
+.gate-top { width: 100%; display: flex; justify-content: flex-end; }
+.invitado-box { width: min(440px, 92vw); }
+.invitado-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.invitado-aviso { color: var(--muted); font-size: .9rem; line-height: 1.5; margin: 0; }
+.invitado-aceptar { background: var(--acento); color: #14171c; border: 0; border-radius: 8px; padding: 10px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+
+.totp-box { width: min(440px, 92vw); }
+.totp-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.totp-secreto { color: var(--acento); font-family: var(--mono); font-size: .85rem; word-break: break-all; margin: 0; }
+.totp-body input { background: var(--panel); color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: .9rem; }
+.totp-body button { background: var(--acento); color: #14171c; border: 0; border-radius: 8px; padding: 9px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }

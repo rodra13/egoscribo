@@ -7,6 +7,9 @@ import sqlite3
 import hashlib
 import secrets
 import time
+import base64
+import hmac
+import struct
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, File, UploadFile, Header
@@ -20,7 +23,7 @@ import ergoscribo_figuras as figuras
 import ergoscribo_ingles as ingles
 from ergoscribo_silabas_rimas import clave_consonante, clave_asonante
 
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 app = FastAPI(title="ErgoScribo", version=VERSION)
 
@@ -40,6 +43,9 @@ def _init_db():
             username TEXT UNIQUE NOT NULL,
             email TEXT UNIQUE,
             password_hash TEXT NOT NULL,
+            lang TEXT NOT NULL DEFAULT 'en',
+            totp_secret TEXT,
+            totp_activo INTEGER NOT NULL DEFAULT 0,
             created_at TEXT NOT NULL DEFAULT (datetime('now'))
         );
         CREATE TABLE IF NOT EXISTS settings (
@@ -55,6 +61,13 @@ def _init_db():
             expires_at INTEGER NOT NULL
         );
     """)
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(users)").fetchall()]
+    if 'lang' not in cols:
+        conn.execute("ALTER TABLE users ADD COLUMN lang TEXT NOT NULL DEFAULT 'en'")
+    if 'totp_secret' not in cols:
+        conn.execute("ALTER TABLE users ADD COLUMN totp_secret TEXT")
+    if 'totp_activo' not in cols:
+        conn.execute("ALTER TABLE users ADD COLUMN totp_activo INTEGER NOT NULL DEFAULT 0")
     conn.commit()
     conn.close()
 
@@ -75,6 +88,31 @@ def verify_password(password: str, stored: str) -> bool:
     except Exception:
         return False
 
+def _pad_b32(s):
+    return s + "=" * ((8 - len(s) % 8) % 8)
+
+
+def _generar_secreto_totp() -> str:
+    return base64.b32encode(secrets.token_bytes(20)).decode().rstrip("=")
+
+
+def _verificar_totp(secret: str, codigo: str) -> bool:
+    try:
+        if len(codigo) != 6 or not codigo.isdigit():
+            return False
+        clave = base64.b32decode(_pad_b32(secret))
+        ahora = int(time.time()) // 30
+        for i in (-1, 0, 1):
+            contador = (ahora + i).to_bytes(8, "big")
+            h = hmac.new(clave, contador, hashlib.sha1).digest()
+            offset = h[-1] & 0x0F
+            parte = struct.unpack(">I", h[offset:offset + 4])[0] & 0x7FFFFFFF
+            if parte % 1000000 == int(codigo):
+                return True
+        return False
+    except Exception:
+        return False
+
 
 _init_db()
 
@@ -83,11 +121,13 @@ class RegistroRequest(BaseModel):
     username: str
     email: str
     password: str
+    lang: str = "en"
 
 
 class LoginRequest(BaseModel):
     usuario: str
     password: str
+    codigo: str = ""
 
 
 class CambiarPasswordRequest(BaseModel):
@@ -104,6 +144,14 @@ class EliminarCuentaRequest(BaseModel):
     password: str
 
 
+class Desactivar2FARequest(BaseModel):
+    password: str
+
+
+class Codigo2FARequest(BaseModel):
+    codigo: str
+
+
 def _crear_sesion(user_id: int) -> str:
     token = secrets.token_urlsafe(32)
     expira = int(time.time()) + 30 * 24 * 3600
@@ -117,13 +165,13 @@ def _crear_sesion(user_id: int) -> str:
 def _usuario_por_token(token: str):
     conn = sqlite3.connect(str(DB_PATH))
     row = conn.execute(
-        "SELECT u.id, u.username, u.email, u.created_at FROM users u JOIN sessions s ON s.user_id = u.id WHERE s.token = ? AND s.expires_at > ?",
+        "SELECT u.id, u.username, u.email, u.lang, u.totp_activo, u.created_at FROM users u JOIN sessions s ON s.user_id = u.id WHERE s.token = ? AND s.expires_at > ?",
         (token, int(time.time()))
     ).fetchone()
     conn.close()
     if not row:
         return None
-    return {"id": row[0], "username": row[1], "email": row[2] or "", "created_at": row[3] or ""}
+    return {"id": row[0], "username": row[1], "email": row[2] or "", "lang": row[3] or "en", "dos_fa": bool(row[4]), "created_at": row[5] or ""}
 
 
 @app.post("/api/auth/register")
@@ -144,24 +192,29 @@ def register(req: RegistroRequest):
         conn.close()
         raise HTTPException(status_code=409, detail="ese email ya existe")
     h = hash_password(req.password)
-    cur = conn.execute("INSERT INTO users (username, email, password_hash) VALUES (?, ?, ?)", (username, email or None, h))
+    cur = conn.execute("INSERT INTO users (username, email, password_hash, lang) VALUES (?, ?, ?, ?)", (username, email or None, h, req.lang))
     conn.commit()
     user_id = cur.lastrowid
     conn.close()
     token = _crear_sesion(user_id)
-    return {"token": token, "user": {"id": user_id, "username": username, "email": email or ""}}
+    return {"token": token, "user": {"id": user_id, "username": username, "email": email or "", "lang": req.lang}}
 
 
 @app.post("/api/auth/login")
 def login(req: LoginRequest):
     usuario = req.usuario.strip().lower()
     conn = sqlite3.connect(str(DB_PATH))
-    row = conn.execute("SELECT id, username, email, password_hash FROM users WHERE username = ? OR email = ?", (usuario, usuario)).fetchone()
+    row = conn.execute("SELECT id, username, email, lang, password_hash, totp_secret, totp_activo FROM users WHERE username = ? OR email = ?", (usuario, usuario)).fetchone()
     conn.close()
-    if not row or not verify_password(req.password, row[3]):
+    if not row or not verify_password(req.password, row[4]):
         raise HTTPException(status_code=401, detail="credenciales inválidas")
+    if row[6] and row[5]:
+        if not req.codigo:
+            return {"requiere_2fa": True}
+        if not _verificar_totp(row[5], req.codigo):
+            raise HTTPException(status_code=401, detail="código 2FA inválido")
     token = _crear_sesion(row[0])
-    return {"token": token, "user": {"id": row[0], "username": row[1], "email": row[2] or ""}}
+    return {"token": token, "user": {"id": row[0], "username": row[1], "email": row[2] or "", "lang": row[3] or "en"}}
 
 
 @app.get("/api/auth/me")
@@ -249,6 +302,57 @@ def eliminar_cuenta(req: EliminarCuentaRequest, authorization: str = Header(defa
         shutil.rmtree(str(notas_dir))
     return {"ok": True}
 
+
+
+@app.post("/api/auth/2fa/generar")
+def generar_2fa(authorization: str = Header(default="")):
+    token = authorization.replace("Bearer ", "").strip()
+    user = _usuario_por_token(token) if token else None
+    if not user:
+        raise HTTPException(status_code=401, detail="no autorizado")
+    secret = _generar_secreto_totp()
+    conn = sqlite3.connect(str(DB_PATH))
+    conn.execute("UPDATE users SET totp_secret = ?, totp_activo = 0 WHERE id = ?", (secret, user["id"]))
+    conn.commit()
+    conn.close()
+    return {"secret": secret}
+
+
+@app.post("/api/auth/2fa/confirmar")
+def confirmar_2fa(req: Codigo2FARequest, authorization: str = Header(default="")):
+    token = authorization.replace("Bearer ", "").strip()
+    user = _usuario_por_token(token) if token else None
+    if not user:
+        raise HTTPException(status_code=401, detail="no autorizado")
+    conn = sqlite3.connect(str(DB_PATH))
+    row = conn.execute("SELECT totp_secret FROM users WHERE id = ?", (user["id"],)).fetchone()
+    conn.close()
+    if not row or not row[0]:
+        raise HTTPException(status_code=400, detail="no hay secreto pendiente")
+    if not _verificar_totp(row[0], req.codigo):
+        raise HTTPException(status_code=401, detail="código 2FA inválido")
+    conn = sqlite3.connect(str(DB_PATH))
+    conn.execute("UPDATE users SET totp_activo = 1 WHERE id = ?", (user["id"],))
+    conn.commit()
+    conn.close()
+    return {"ok": True}
+
+
+@app.post("/api/auth/2fa/desactivar")
+def desactivar_2fa(req: Desactivar2FARequest, authorization: str = Header(default="")):
+    token = authorization.replace("Bearer ", "").strip()
+    user = _usuario_por_token(token) if token else None
+    if not user:
+        raise HTTPException(status_code=401, detail="no autorizado")
+    conn = sqlite3.connect(str(DB_PATH))
+    row = conn.execute("SELECT password_hash FROM users WHERE id = ?", (user["id"],)).fetchone()
+    if not row or not verify_password(req.password, row[0]):
+        conn.close()
+        raise HTTPException(status_code=401, detail="contraseña incorrecta")
+    conn.execute("UPDATE users SET totp_secret = NULL, totp_activo = 0 WHERE id = ?", (user["id"],))
+    conn.commit()
+    conn.close()
+    return {"ok": True}
 
 
 def _cargar_diccionario():
